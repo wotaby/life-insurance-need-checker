@@ -1,0 +1,171 @@
+{
+ "T01": {
+  "over": {},
+  "exp": {
+   "pension_total": 31938010,
+   "required": 15741990,
+   "required_monthly": 69044,
+   "A": 562280,
+   "B": 939240,
+   "C": -358500,
+   "endA": 8252117,
+   "endC": 6358500,
+   "adv": 1893617
+  }
+ },
+ "T02": {
+  "over": {
+   "insured_type": "self_employed",
+   "insured_age": 38,
+   "spouse_age": 36,
+   "spouse_income_annual": 1000000,
+   "num_children": 1,
+   "youngest_child_age": 8,
+   "guarantee_years": 14,
+   "monthly_living_expense": 250000,
+   "monthly_housing_cost": 100000,
+   "has_danshin": false,
+   "edu_cost_per_child": 6000000,
+   "current_savings": 2000000,
+   "plan_years": 14,
+   "income_ins_monthly_premium": 3000,
+   "term_ins_monthly_premium": 5200,
+   "savings_ins_surrender_rate_pct": 92.0
+  },
+  "exp": {
+   "pension_total": 10911000,
+   "required": 29389000,
+   "required_monthly": 174935,
+   "A": 424634,
+   "B": 769230,
+   "C": 211050,
+   "endA": 5023049,
+   "endC": 3988950,
+   "adv": 1034099
+  }
+ },
+ "T03": {
+  "over": {
+   "insured_age": 32,
+   "avg_std_monthly": 450000,
+   "kosei_months": 120,
+   "spouse_age": 28,
+   "spouse_income_annual": 4000000,
+   "num_children": 0,
+   "youngest_child_age": 0,
+   "guarantee_years": 10,
+   "monthly_living_expense": 240000,
+   "living_ratio_after_pct": 70,
+   "edu_cost_per_child": 0,
+   "current_savings": 5000000,
+   "company_death_benefit": 3000000,
+   "has_dependent_under23": false,
+   "plan_years": 10,
+   "income_ins_monthly_premium": 2000,
+   "term_ins_monthly_premium": 3200,
+   "savings_ins_monthly_premium": 20000,
+   "savings_ins_surrender_rate_pct": 85.0
+  },
+  "exp": {
+   "pension_total": 2774755,
+   "required": 0,
+   "required_monthly": 0,
+   "A": 199540,
+   "B": 330590,
+   "C": 291170,
+   "endA": 2690956,
+   "endC": 2108830,
+   "adv": 582126
+  }
+ },
+ "T04": {
+  "over": {
+   "plan_years": 10,
+   "income_ins_monthly_premium": 2500,
+   "term_ins_monthly_premium": 4000,
+   "savings_ins_surrender_rate_pct": 75.0,
+   "marginal_it_rate_pct": 20
+  },
+  "exp": {
+   "pension_total": 31938010,
+   "required": 15741990,
+   "required_monthly": 69044,
+   "A": 217750,
+   "B": 374370,
+   "C": 599490,
+   "endA": 3395371,
+   "endC": 2400510,
+   "adv": 994861
+  }
+ },
+ "T05": {
+  "over": {
+   "insured_age": 42,
+   "avg_std_monthly": 500000,
+   "kosei_months": 240,
+   "spouse_age": 38,
+   "spouse_income_annual": 800000,
+   "num_children": 0,
+   "youngest_child_age": 0,
+   "guarantee_years": 20,
+   "monthly_living_expense": 250000,
+   "edu_cost_per_child": 0,
+   "apply_2028_reform_view": true,
+   "has_dependent_under23": false,
+   "plan_years": 20,
+   "income_ins_monthly_premium": 3500,
+   "term_ins_monthly_premium": 5500,
+   "savings_ins_monthly_premium": 30000,
+   "savings_ins_surrender_rate_pct": 108.0,
+   "marginal_it_rate_pct": 20
+  },
+  "exp": {
+   "pension_total": 23771260,
+   "required": 4228740,
+   "required_monthly": 17620,
+   "A": 666440,
+   "B": 1114940,
+   "C": -783781,
+   "endA": 9893088,
+   "endC": 7983781,
+   "adv": 1909307,
+   "reform2028": 4007985,
+   "surrender_tax": 11559
+  }
+ },
+ "T06": {
+  "over": {
+   "insured_type": "self_employed",
+   "insured_age": 30,
+   "spouse_age": 30,
+   "spouse_income_annual": 0,
+   "num_children": 0,
+   "youngest_child_age": 0,
+   "guarantee_years": 1,
+   "monthly_living_expense": 100000,
+   "living_ratio_after_pct": 100,
+   "edu_cost_per_child": 0,
+   "funeral_emergency_cost": 0,
+   "current_savings": 0,
+   "has_dependent_under23": false,
+   "plan_years": 1,
+   "income_ins_monthly_premium": 0,
+   "term_ins_monthly_premium": 0,
+   "savings_ins_monthly_premium": 0,
+   "savings_ins_surrender_rate_pct": 100.0,
+   "marginal_it_rate_pct": 5,
+   "nisa_annual_return_pct": 0.0
+  },
+  "exp": {
+   "pension_total": 0,
+   "required": 1200000,
+   "required_monthly": 100000,
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "endA": 0,
+   "endC": 0,
+   "adv": 0
+  }
+ }
+}

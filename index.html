@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命保険「必要保障額」掛けすぎ防衛チェッカー｜遺族年金・団信差し引き</title>
+<meta name="description" content="遺族年金・団信を差し引いた真の必要保障額と、収入保障 vs 定期 vs 貯蓄型＋新NISAを比較する無料シミュレーター（2026年12月時点）。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>生命保険「必要保障額」<br>掛けすぎ防衛チェッカー</h1>
+  <p>遺族年金・団信を差し引いた<strong>真の必要保障額</strong>と、収入保障 vs 定期 vs 貯蓄型（＋差額の新NISA）を比較します。入力内容は端末内（localStorage）にのみ保存され、外部送信はしません。</p>
+  <p class="badge">参考目安（2026年12月時点）</p>
+</header>
+
+<main>
+<section class="card" aria-labelledby="h-presets">
+  <h2 id="h-presets">プリセット<span class="badge">参考目安（2026年12月時点）</span></h2>
+  <div class="presets">
+    <button type="button" data-preset="standard">標準子育て・団信あり</button>
+    <button type="button" data-preset="self_employed">自営業・賃貸</button>
+    <button type="button" data-preset="dinks">共働き子なし</button>
+    <button type="button" data-preset="reform2028">2028年改正影響世帯</button>
+  </div>
+</section>
+
+<form id="form" class="card" autocomplete="off" onsubmit="return false">
+  <h2>1. 家族・遺族年金・生活条件<span class="badge">参考目安（2026年12月時点）</span></h2>
+  <p class="hint">すべての数値は手入力で上書きできます。</p>
+  <div class="grid">
+    <label>被保険者の年金区分
+      <select name="insured_type"><option value="employee">会社員・公務員</option><option value="self_employed">自営業等</option></select></label>
+    <label>被保険者年齢（歳）<input type="number" name="insured_age" inputmode="numeric" min="18" max="70"></label>
+    <label>平均標準報酬額（月額換算・円）<input type="number" name="avg_std_monthly" inputmode="numeric" min="0"></label>
+    <label>厚生年金加入月数（月）<input type="number" name="kosei_months" inputmode="numeric" min="0"></label>
+    <label>配偶者年齢（歳）<input type="number" name="spouse_age" inputmode="numeric" min="18" max="90"></label>
+    <label>配偶者の就労手取り年収（円）<input type="number" name="spouse_income_annual" inputmode="numeric" min="0"></label>
+    <label>18歳年度末までの子の人数（0〜5）<input type="number" name="num_children" inputmode="numeric" min="0" max="5"></label>
+    <label>末子年齢（歳）<input type="number" name="youngest_child_age" inputmode="numeric" min="0" max="18"></label>
+    <label>必要保障期間（年・1〜35）<input type="number" name="guarantee_years" inputmode="numeric" min="1" max="35"></label>
+    <label>世帯の月間生活費（円）<input type="number" name="monthly_living_expense" inputmode="numeric" min="0"></label>
+    <label>万一後の生活費割合（%）<input type="number" name="living_ratio_after_pct" inputmode="numeric" min="0" max="150"></label>
+    <label>万一後の月間住居費（円・団信なし/賃貸時）<input type="number" name="monthly_housing_cost" inputmode="numeric" min="0"></label>
+    <label>子1人あたり残り教育費（円）<input type="number" name="edu_cost_per_child" inputmode="numeric" min="0"></label>
+    <label>葬儀・整理費用（円）<input type="number" name="funeral_emergency_cost" inputmode="numeric" min="0"></label>
+    <label>預貯金・金融資産（円）<input type="number" name="current_savings" inputmode="numeric" min="0"></label>
+    <label>勤務先死亡退職金等（円）<input type="number" name="company_death_benefit" inputmode="numeric" min="0"></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="has_danshin"> 住宅ローン団信あり</label>
+  <label class="chk"><input type="checkbox" name="apply_2028_reform_view"> 2028年4月 遺族厚生年金改正（5年有期給付化）の参考試算を表示</label>
+
+  <h2>2. 保険プラン比較・税制条件<span class="badge">参考目安（2026年12月時点）</span></h2>
+  <div class="grid">
+    <label>比較する保険期間（年・1〜35）<input type="number" name="plan_years" inputmode="numeric" min="1" max="35"></label>
+    <label>A 収入保障 月額保険料（円）<input type="number" name="income_ins_monthly_premium" inputmode="numeric" min="0"></label>
+    <label>A 収入保障 月額保障（円）<input type="number" name="income_ins_monthly_benefit" inputmode="numeric" min="0"></label>
+    <label>B 定期保険 月額保険料（円）<input type="number" name="term_ins_monthly_premium" inputmode="numeric" min="0"></label>
+    <label>B 定期保険 保険金額（円）<input type="number" name="term_ins_coverage" inputmode="numeric" min="0"></label>
+    <label>C 貯蓄型 月額保険料（円）<input type="number" name="savings_ins_monthly_premium" inputmode="numeric" min="0"></label>
+    <label>C 貯蓄型 保険金額（円）<input type="number" name="savings_ins_coverage" inputmode="numeric" min="0"></label>
+    <label>C 解約返戻率（%）<input type="number" step="0.1" name="savings_ins_surrender_rate_pct" inputmode="decimal" min="0"></label>
+    <label>適用所得税率（%）
+      <select name="marginal_it_rate_pct"><option>5</option><option>10</option><option>20</option><option>23</option><option>33</option><option>40</option><option>45</option></select></label>
+    <label>差額の新NISA想定年利（%）<input type="number" step="0.1" name="nisa_annual_return_pct" inputmode="decimal" min="0"></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="has_dependent_under23"> 23歳未満の扶養親族あり（令和8・9年分 新生命保険料控除 上限6万円特例）</label>
+  <div class="actions"><button type="button" id="btn-reset" class="secondary">初期値にリセット</button></div>
+</form>
+
+<section class="card" id="result" aria-live="polite">
+  <h2>診断結果</h2>
+  <div class="summary" id="summary"></div>
+  <ul class="warns" id="warnings"></ul>
+  <h3>遺族年金の内訳</h3>
+  <div class="tablewrap"><table id="pension-table"></table></div>
+  <h3>3ルート比較表</h3>
+  <div class="tablewrap"><table id="compare-table"></table></div>
+  <h3>最終純資産の比較（同額支出）</h3>
+  <div id="chart" class="chart"></div>
+  <div class="actions">
+    <button type="button" id="btn-copy-memo">見直しシミュレーションメモをコピー</button>
+    <button type="button" id="btn-copy-check" class="secondary">見直しチェックリストをコピー</button>
+  </div>
+  <p id="copy-status" class="status" role="status"></p>
+</section>
+
+<section class="card">
+  <h2>もっと詳しく</h2>
+  <ul class="links">
+    <li><a href="https://note.com/wotaby" target="_blank" rel="noopener">【2026年12月最新】生命保険の掛けすぎを秒で断捨離！遺族年金・団信から逆算する『収入保障保険×新NISA』最適化ガイド（note解説）</a></li>
+    <li><a href="https://www.amazon.co.jp/s?k=%E7%94%9F%E5%91%BD%E4%BF%9D%E9%99%BA+%E8%A6%8B%E7%9B%B4%E3%81%97+%E9%81%BA%E6%97%8F%E5%B9%B4%E9%87%91&amp;tag=henachokoo09-22" target="_blank" rel="noopener sponsored">生命保険・ライフプラン・家計防衛の実用書籍を探す（Amazon／広告リンク）</a></li>
+  </ul>
+  <p class="hint">※ Amazonアソシエイト・プログラムの参加者として、適格販売により収入を得ています。</p>
+</section>
+
+<section class="card small">
+  <h2>出典・免責事項</h2>
+  <ul>
+    <li>日本年金機構「令和8年4月分からの年金額等について」「遺族基礎年金」「遺族厚生年金」</li>
+    <li>厚生労働省「遺族厚生年金の見直しについて」（2028年4月施行予定）</li>
+    <li>国税庁 No.1140 生命保険料控除 / No.1750 死亡保険金を受け取ったとき / No.4114</li>
+    <li>住宅金融支援機構「ご本人がなくなられたとき（団体信用生命保険）」</li>
+    <li>生命保険文化センター「収入保障保険」「定期保険」/ 文部科学省「子供の学習費調査」</li>
+  </ul>
+  <p>本ツールは入力条件に基づく概算シミュレーションであり、実際の遺族年金額・保険料・解約返戻金・税額を保証するものではありません。加入歴・生年月日・障害等級・保険会社の料率改定や割引等により実際の金額は異なります。正確な遺族年金見込額は「ねんきんネット」または日本年金機構（年金事務所）、生命保険料控除や死亡保険金の税務は所轄税務署、住宅ローン団信の詳細は借入先金融機関にてご確認ください。保険の加入・解約の判断は自己責任で、必要に応じて専門家へご相談ください。</p>
+</section>
+</main>
+<footer><p>© life-insurance-need-checker（0円・サーバー不要の静的ツール）</p></footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
